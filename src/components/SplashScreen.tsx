@@ -1,4 +1,4 @@
-import CircuitBackground from "@/components/CircuitBackground";
+import Aurora from "@/components/Aurora";
 import Logo from "@/components/Logo";
 
 // Loading screen shown when the website first opens.
@@ -9,22 +9,27 @@ export default function SplashScreen() {
     <div
       role="status"
       aria-label="Loading Course Load Planner"
-      className="splash fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-teal-950 via-teal-900 to-emerald-800 px-6 text-center text-white"
+      className="splash fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-[#042f2e] px-6 text-center text-white"
     >
-      <CircuitBackground />
+      <Aurora />
 
-      <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm">
-        <Logo className="h-9 w-9" />
+      <div className="splash-logo relative flex h-20 w-20 items-center justify-center rounded-3xl bg-white/10 ring-1 ring-white/25 backdrop-blur-md">
+        <span className="logo-ring absolute inset-0 rounded-3xl ring-2 ring-emerald-300/60" />
+        <Logo className="h-10 w-10" />
       </div>
 
-      <p className="relative mt-5 text-2xl font-bold tracking-tight">Course Load Planner</p>
-      <p className="relative mt-1 text-sm text-teal-100">CIT-U · Computer Engineering</p>
+      <p className="splash-text relative mt-6 font-display text-4xl tracking-tight">
+        Course Load <span className="italic text-amber-200">Planner</span>
+      </p>
+      <p className="splash-text relative mt-2 text-sm text-teal-100" style={{ animationDelay: "0.15s" }}>
+        CIT-U · BS Computer Engineering
+      </p>
 
-      <div className="relative mt-8 h-1 w-48 overflow-hidden rounded-full bg-white/20">
-        <div className="splash-bar h-full w-full rounded-full bg-gradient-to-r from-emerald-300 to-white" />
+      <div className="relative mt-10 h-[3px] w-56 overflow-hidden rounded-full bg-white/15">
+        <div className="splash-bar h-full w-full rounded-full bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-200" />
       </div>
-      <p className="relative mt-3 text-xs uppercase tracking-widest text-teal-100">
-        Loading courses…
+      <p className="relative mt-3 text-xs uppercase tracking-[0.25em] text-teal-100">
+        Preparing your curriculum
       </p>
     </div>
   );

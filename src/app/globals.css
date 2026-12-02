@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f1f5f9;
-  --foreground: #0f172a;
+  --background: #f6f5f1;
+  --foreground: #1c1917;
 }
 
 @theme inline {
@@ -10,12 +10,21 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-instrument-serif);
 }
 
 body {
-  background: var(--background);
+  /* warm "paper" background with a soft teal glow at the top */
+  background-color: var(--background);
+  background-image: radial-gradient(1100px 520px at 50% -180px, rgb(20 184 166 / 0.12), transparent 70%);
+  background-repeat: no-repeat; /* show the glow once, at the very top */
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: #99f6e4;
+  color: #042f2e;
 }
 
 /* ================= Keyframes ================= */
@@ -26,12 +35,17 @@ body {
 }
 
 @keyframes splash-out {
-  to { opacity: 0; visibility: hidden; }
+  to { opacity: 0; visibility: hidden; transform: scale(1.04); }
 }
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
+@keyframes rise {
+  from { opacity: 0; translate: 0 18px; filter: blur(6px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+@keyframes reveal {
+  from { opacity: 0; translate: 0 36px; scale: 0.96; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
 }
 
 @keyframes pop {
@@ -42,7 +56,7 @@ body {
 
 @keyframes bump {
   0% { transform: scale(1); }
-  40% { transform: scale(1.3); color: #a7f3d0; }
+  40% { transform: scale(1.18); }
   100% { transform: scale(1); }
 }
 
@@ -51,24 +65,44 @@ body {
   to { transform: translateX(120%); }
 }
 
-@keyframes accent-flow {
-  from { background-position: 0% 50%; }
-  to { background-position: 200% 50%; }
+@keyframes ring-burst {
+  from { opacity: 0.7; transform: translate(-50%, -50%) scale(0); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
 }
 
 @keyframes dot-pulse {
-  0% { box-shadow: 0 0 0 0 rgb(13 148 136 / 0.6); }
-  100% { box-shadow: 0 0 0 8px rgb(13 148 136 / 0); }
+  0% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.6); }
+  100% { box-shadow: 0 0 0 8px rgb(52 211 153 / 0); }
 }
 
-@keyframes circuit-flow {
-  from { stroke-dashoffset: 280; }
-  to { stroke-dashoffset: 0; }
+@keyframes drift-1 {
+  to { transform: translate(10rem, 5rem) scale(1.2); }
+}
+@keyframes drift-2 {
+  to { transform: translate(-8rem, -4rem) scale(1.15); }
+}
+@keyframes drift-3 {
+  to { transform: translate(-6rem, 6rem) scale(0.9); }
 }
 
-@keyframes node-glow {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+@keyframes float {
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes ring-pulse {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.5); }
+}
+
+@keyframes toast-in {
+  0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+  12% { opacity: 1; transform: translateY(0) scale(1); }
+  85% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(8px) scale(0.98); }
 }
 
 @keyframes grow-x {
@@ -78,72 +112,196 @@ body {
 
 /* ================= Splash (loading) screen ================= */
 
-.splash-bar {
-  transform-origin: left;
-  animation: splash-bar 1.3s ease-out forwards;
+.splash {
+  animation: splash-out 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.4s forwards;
 }
 
-.splash {
-  animation: splash-out 0.5s ease 1.4s forwards;
+.splash-bar {
+  transform-origin: left;
+  animation: splash-bar 1.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.splash-logo {
+  animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.logo-ring {
+  animation: ring-pulse 1.4s ease-out infinite;
+}
+
+.splash-text {
+  animation: rise 0.7s ease 0.2s both;
+}
+
+/* ================= Aurora glow (hero, splash, My Load) ================= */
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.aurora-1 {
+  width: 30rem;
+  height: 30rem;
+  top: -12rem;
+  left: -8rem;
+  background: #0d9488;
+  opacity: 0.55;
+  animation: drift-1 16s ease-in-out infinite alternate;
+}
+
+.aurora-2 {
+  width: 22rem;
+  height: 22rem;
+  bottom: -14rem;
+  left: 35%;
+  background: #d97706;
+  opacity: 0.22;
+  animation: drift-2 20s ease-in-out infinite alternate;
+}
+
+.aurora-3 {
+  width: 26rem;
+  height: 26rem;
+  top: -10rem;
+  right: -10rem;
+  background: #059669;
+  opacity: 0.45;
+  animation: drift-3 18s ease-in-out infinite alternate;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 0%, black, transparent 75%);
+}
+
+/* Shimmering gold-to-mint gradient text */
+.text-shimmer {
+  background: linear-gradient(90deg, #fde68a, #fffbeb, #6ee7b7, #fde68a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+  padding-right: 0.08em;
+}
+
+/* Light sweep that crosses a button on hover */
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.btn-sheen:hover::after {
+  transform: translateX(120%);
 }
 
 /* ================= Page entrance (after the splash) ================= */
 
 .hero-enter {
-  animation: fade-up 0.6s ease 1.45s both;
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.45s both;
 }
 
 .toolbar-enter {
-  animation: fade-up 0.6s ease 1.55s both;
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.6s both;
 }
 
 /* each TermSection sets its own animation-delay */
 .section-enter {
-  animation: fade-up 0.6s ease both;
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Cards fade in again whenever they re-appear after a search/filter */
+.fab-enter {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 2s both;
+}
+
+/* ================= Course cards ================= */
+
 .course-card {
-  animation: fade-up 0.35s ease both;
   isolation: isolate;
+  box-shadow: 0 1px 2px rgb(28 25 23 / 0.04), 0 12px 32px -16px rgb(4 47 46 / 0.18);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  /* fade in (also replays when a card re-appears after a search) */
+  animation: reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* ================= Card effects ================= */
+/* Where supported, cards reveal as you scroll down to them */
+@supports (animation-timeline: view()) {
+  .course-card {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
 
-/* Spotlight that follows the mouse (position set in CoursePlanner.tsx) */
+/* 3D tilt toward the mouse (angles set in CoursePlanner.tsx) */
+.course-card:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+  box-shadow: 0 2px 4px rgb(28 25 23 / 0.04), 0 28px 50px -20px rgb(4 47 46 / 0.35);
+}
+
+/* Soft spotlight inside the card that follows the mouse */
 .course-card::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(
-    320px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(20 184 166 / 0.12),
-    transparent 65%
-  );
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgb(20 184 166 / 0.1), transparent 65%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.4s ease;
 }
 
-.course-card:hover::before {
+/* Glowing border that follows the mouse */
+.course-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(13 148 136 / 0.9), rgb(245 158 11 / 0.35) 45%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.course-card:hover::before,
+.course-card:hover::after {
   opacity: 1;
 }
 
-/* Light sweep when a course is enrolled */
+.course-card.is-enrolled {
+  box-shadow: 0 0 0 1px rgb(13 148 136 / 0.35), 0 12px 24px -14px rgb(13 148 136 / 0.45);
+}
+
 .card-shine {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.75) 50%, transparent 65%);
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.8) 50%, transparent 65%);
   animation: shine 0.9s ease-out forwards;
 }
 
-/* Moving gradient on the accent strip of enrolled cards */
-.accent-flow {
-  background-size: 200% 100%;
-  background-image: linear-gradient(90deg, #0f766e, #14b8a6, #34d399, #14b8a6, #0f766e);
-  animation: accent-flow 2.5s linear infinite;
+.enroll-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  border: 2px solid rgb(20 184 166 / 0.5);
+  pointer-events: none;
+  animation: ring-burst 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .dot-pulse {
@@ -152,7 +310,7 @@ body {
 
 .pop-in {
   display: inline-block;
-  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .bump {
@@ -160,27 +318,21 @@ body {
   animation: bump 0.45s ease;
 }
 
-/* ================= Circuit board background ================= */
+/* ================= My Load panel + toast ================= */
 
-.circuit-pulse {
-  stroke-dasharray: 16 264;
-  animation: circuit-flow 4.5s linear infinite;
-  filter: drop-shadow(0 0 3px rgb(110 231 183 / 0.9));
-}
-.circuit-pulse:nth-of-type(8) { animation-delay: -1.2s; animation-duration: 5.5s; }
-.circuit-pulse:nth-of-type(9) { animation-delay: -2.4s; }
-.circuit-pulse:nth-of-type(10) { animation-delay: -0.6s; animation-duration: 6s; }
-.circuit-pulse:nth-of-type(11) { animation-delay: -3s; animation-duration: 3.5s; }
-.circuit-pulse:nth-of-type(12) { animation-delay: -1.8s; }
-
-.circuit-node {
-  animation: node-glow 2.4s ease-in-out infinite;
-}
-.circuit-node:nth-of-type(even) {
-  animation-delay: -1.2s;
+.load-row {
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* ================= Scroll progress bar (top of the navigation bar) ================= */
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.toast {
+  animation: toast-in 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ================= Scroll progress bar (bottom of the navigation bar) ================= */
 
 .scroll-progress {
   transform-origin: left;
@@ -202,20 +354,28 @@ body {
     animation: splash-out 0.01s linear 0.3s forwards;
   }
   .splash-bar,
+  .splash-logo,
+  .logo-ring,
+  .splash-text,
+  .aurora-blob,
+  .text-shimmer,
   .hero-enter,
   .toolbar-enter,
   .section-enter,
+  .fab-enter,
   .course-card,
-  .card-shine,
-  .accent-flow,
   .dot-pulse,
   .pop-in,
   .bump,
-  .circuit-pulse,
-  .circuit-node {
+  .load-row,
+  .float {
     animation: none !important;
   }
-  .card-shine {
+  .card-shine,
+  .enroll-ring {
     display: none;
+  }
+  .course-card:hover {
+    transform: none;
   }
 }
