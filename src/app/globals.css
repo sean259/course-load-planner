@@ -18,25 +18,65 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-/* ---------- Splash (loading) screen ---------- */
+/* ================= Keyframes ================= */
 
-/* The progress bar grows from 0% to 100% width */
 @keyframes splash-bar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-/* The splash screen fades out and then becomes hidden (so clicks pass through) */
 @keyframes splash-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
+  to { opacity: 0; visibility: hidden; }
 }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { opacity: 1; transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); color: #a7f3d0; }
+  100% { transform: scale(1); }
+}
+
+@keyframes shine {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+
+@keyframes accent-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+@keyframes dot-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(13 148 136 / 0.6); }
+  100% { box-shadow: 0 0 0 8px rgb(13 148 136 / 0); }
+}
+
+@keyframes circuit-flow {
+  from { stroke-dashoffset: 280; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes node-glow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ================= Splash (loading) screen ================= */
 
 .splash-bar {
   transform-origin: left;
@@ -47,49 +87,135 @@ body {
   animation: splash-out 0.5s ease 1.4s forwards;
 }
 
-/* ---------- Course cards appear one after another ---------- */
+/* ================= Page entrance (after the splash) ================= */
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+.hero-enter {
+  animation: fade-up 0.6s ease 1.45s both;
+}
+
+.toolbar-enter {
+  animation: fade-up 0.6s ease 1.55s both;
+}
+
+/* each TermSection sets its own animation-delay */
+.section-enter {
+  animation: fade-up 0.6s ease both;
+}
+
+/* Cards fade in again whenever they re-appear after a search/filter */
+.course-card {
+  animation: fade-up 0.35s ease both;
+  isolation: isolate;
+}
+
+/* ================= Card effects ================= */
+
+/* Spotlight that follows the mouse (position set in CoursePlanner.tsx) */
+.course-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(20 184 166 / 0.12),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.course-card:hover::before {
+  opacity: 1;
+}
+
+/* Light sweep when a course is enrolled */
+.card-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.75) 50%, transparent 65%);
+  animation: shine 0.9s ease-out forwards;
+}
+
+/* Moving gradient on the accent strip of enrolled cards */
+.accent-flow {
+  background-size: 200% 100%;
+  background-image: linear-gradient(90deg, #0f766e, #14b8a6, #34d399, #14b8a6, #0f766e);
+  animation: accent-flow 2.5s linear infinite;
+}
+
+.dot-pulse {
+  animation: dot-pulse 1.6s ease-out infinite;
+}
+
+.pop-in {
+  display: inline-block;
+  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bump {
+  display: inline-block;
+  animation: bump 0.45s ease;
+}
+
+/* ================= Circuit board background ================= */
+
+.circuit-pulse {
+  stroke-dasharray: 16 264;
+  animation: circuit-flow 4.5s linear infinite;
+  filter: drop-shadow(0 0 3px rgb(110 231 183 / 0.9));
+}
+.circuit-pulse:nth-of-type(8) { animation-delay: -1.2s; animation-duration: 5.5s; }
+.circuit-pulse:nth-of-type(9) { animation-delay: -2.4s; }
+.circuit-pulse:nth-of-type(10) { animation-delay: -0.6s; animation-duration: 6s; }
+.circuit-pulse:nth-of-type(11) { animation-delay: -3s; animation-duration: 3.5s; }
+.circuit-pulse:nth-of-type(12) { animation-delay: -1.8s; }
+
+.circuit-node {
+  animation: node-glow 2.4s ease-in-out infinite;
+}
+.circuit-node:nth-of-type(even) {
+  animation-delay: -1.2s;
+}
+
+/* ================= Scroll progress bar (top of the navigation bar) ================= */
+
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: grow-x linear both;
+  animation-timeline: scroll(root);
+}
+
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: none;
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
-.course-grid > * {
-  animation: fade-up 0.5s ease both;
-  animation-delay: 1.6s;
-}
-.course-grid > :nth-child(2) {
-  animation-delay: 1.7s;
-}
-.course-grid > :nth-child(3) {
-  animation-delay: 1.8s;
-}
-.course-grid > :nth-child(4) {
-  animation-delay: 1.9s;
-}
-.course-grid > :nth-child(5) {
-  animation-delay: 2s;
-}
-.course-grid > :nth-child(6) {
-  animation-delay: 2.1s;
-}
-.course-grid > :nth-child(7) {
-  animation-delay: 2.2s;
-}
+/* ================= Respect "reduce motion" device settings ================= */
 
-/* Respect users who turn off animations in their device settings */
 @media (prefers-reduced-motion: reduce) {
   .splash {
     animation: splash-out 0.01s linear 0.3s forwards;
   }
   .splash-bar,
-  .course-grid > * {
-    animation: none;
+  .hero-enter,
+  .toolbar-enter,
+  .section-enter,
+  .course-card,
+  .card-shine,
+  .accent-flow,
+  .dot-pulse,
+  .pop-in,
+  .bump,
+  .circuit-pulse,
+  .circuit-node {
+    animation: none !important;
+  }
+  .card-shine {
+    display: none;
   }
 }

@@ -28,7 +28,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-gradient-to-b from-slate-50 via-teal-50/40 to-slate-100">
         <SplashScreen />
 
-        <nav className="sticky top-0 z-10 border-b border-slate-200/80 bg-white/85 backdrop-blur">
+        <nav className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur">
+          <div
+            aria-hidden="true"
+            className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-teal-600 to-emerald-400"
+          />
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-teal-800 to-emerald-600 text-white shadow-sm">
