@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
+  --background: #f1f5f9;
   --foreground: #0f172a;
 }
 
@@ -72,6 +72,15 @@ body {
 }
 .course-grid > :nth-child(4) {
   animation-delay: 1.9s;
+}
+.course-grid > :nth-child(5) {
+  animation-delay: 2s;
+}
+.course-grid > :nth-child(6) {
+  animation-delay: 2.1s;
+}
+.course-grid > :nth-child(7) {
+  animation-delay: 2.2s;
 }
 
 /* Respect users who turn off animations in their device settings */
